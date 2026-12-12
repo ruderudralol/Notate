@@ -27,7 +27,7 @@ jobs:
 
       - name: Extract Notate
         run: |
-          unzip -q Notate-v0.4.0-Drawing-Studio-UI.zip -d project
+          unzip -q Notate-v0.4.1-Drawing-Studio-Fix.zip -d project
 
       - name: Build APK
         run: gradle -p project assembleDebug
