@@ -27,7 +27,7 @@ jobs:
 
       - name: Extract Notate
         run: |
-          unzip -q Notate-v0.5.0-Urbanist-Luxury-UI.zip -d project
+          unzip -q Notate-v0.5.1-Urbanist-Typography-Fix.zip -d project
 
       - name: Build APK
         run: gradle -p project assembleDebug
@@ -35,5 +35,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Notate-v0.5.0-APK
+          name: Notate-v0.5.1-APK
           path: project/app/build/outputs/apk/debug/app-debug.apk
+          
