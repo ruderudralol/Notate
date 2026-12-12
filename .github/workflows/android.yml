@@ -27,7 +27,7 @@ jobs:
 
       - name: Extract Notate project
         run: |
-          unzip -q Notate-v0.8.1-Dark-Mode-Checked.zip -d project
+          unzip -q Notate-v0.8.2-Audio-Canvas-Fix.zip -d project
 
       - name: Verify Gradle project
         run: |
@@ -35,12 +35,13 @@ jobs:
           test -f project/settings.gradle.kts || test -f project/settings.gradle
 
       - name: Build debug APK
-        run: gradle --no-daemon -p project clean assembleDebug
+        run: |
+          gradle --no-daemon -p project clean assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Notate-v0.8.1-debug-APK
+          name: Notate-v0.8.2-APK
           path: project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           
